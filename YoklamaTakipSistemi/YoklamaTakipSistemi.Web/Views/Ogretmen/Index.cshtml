@@ -1,0 +1,96 @@
+@{
+    ViewData["Title"] = "Öğretmen Paneli";
+    var ogretmen = ViewBag.Ogretmen as YoklamaTakipSistemi.Core.Entities.ApplicationUser;
+    var dersSayisi = ViewBag.DersSayisi as int? ?? 0;
+    var yoklamaSayisi = ViewBag.YoklamaSayisi as int? ?? 0;
+    var aktifYoklamaSayisi = ViewBag.AktifYoklamaSayisi as int? ?? 0;
+    var ogrenciSayisi = ViewBag.OgrenciSayisi as int? ?? 0;
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Öğretmen Paneli</h2>
+    
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="card-title mb-0">Öğretmen Bilgileri</h5>
+        </div>
+        <div class="card-body">
+            <p><strong>Ad Soyad:</strong> @ogretmen?.FullName</p>
+            <p><strong>E-posta:</strong> @ogretmen?.Email</p>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-md-3 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title">Ders Sayısı</h5>
+                    <h2 class="text-primary">@dersSayisi</h2>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title">Toplam Yoklama</h5>
+                    <h2 class="text-info">@yoklamaSayisi</h2>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title">Aktif Yoklama</h5>
+                    <h2 class="text-success">@aktifYoklamaSayisi</h2>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title">Toplam Öğrenci</h5>
+                    <h2 class="text-warning">@ogrenciSayisi</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mt-4">
+        <div class="col-md-4 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Derslerim</h5>
+                    <p class="card-text">Verdiğiniz dersleri görüntüleyin.</p>
+                    <a asp-action="Derslerim" class="btn btn-primary">Derslerimi Görüntüle</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Yoklama Oluştur</h5>
+                    <p class="card-text">Yeni bir yoklama oluşturun.</p>
+                    <a asp-action="YoklamaOlustur" class="btn btn-success">Yoklama Oluştur</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Yoklamalarım</h5>
+                    <p class="card-text">Oluşturduğunuz yoklamaları görüntüleyin ve yönetin.</p>
+                    <a asp-action="Yoklamalarim" class="btn btn-info">Yoklamalarımı Görüntüle</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+

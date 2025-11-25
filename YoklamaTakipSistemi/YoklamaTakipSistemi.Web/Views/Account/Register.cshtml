@@ -1,0 +1,88 @@
+﻿@model YoklamaTakipSistemi.Web.ViewModels.RegisterViewModel
+@{
+    ViewData["Title"] = "Kayıt Ol";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-body p-5">
+                <h2 class="text-center mb-4">Kayıt Ol</h2>
+                <hr />
+
+                <form asp-action="Register" method="post">
+                    <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="FullName" class="form-label"></label>
+                        <input asp-for="FullName" class="form-control" />
+                        <span asp-validation-for="FullName" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="Email" class="form-label"></label>
+                        <input asp-for="Email" class="form-control" placeholder="ornek@selcuk.edu.tr" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="UserType" class="form-label"></label>
+                        <select asp-for="UserType" class="form-select" id="userTypeSelect">
+                            <option value="">Seçiniz...</option>
+                            <option value="5">Admin</option>
+                            <option value="4">Dekan</option>
+                            <option value="3">Bölüm Başkanı</option>
+                            <option value="2">Öğretmen</option>
+                            <option value="1">Öğrenci</option>
+                        </select>
+                        <span asp-validation-for="UserType" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group mb-3" id="ogrenciNoDiv" style="display:none;">
+                        <label asp-for="OgrenciNo" class="form-label"></label>
+                        <input asp-for="OgrenciNo" class="form-control" placeholder="202400001" />
+                        <span asp-validation-for="OgrenciNo" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="Password" class="form-label"></label>
+                        <input asp-for="Password" class="form-control" />
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="ConfirmPassword" class="form-label"></label>
+                        <input asp-for="ConfirmPassword" class="form-control" />
+                        <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-success btn-lg">Kayıt Ol</button>
+                    </div>
+                </form>
+
+                <hr class="my-4" />
+
+                <div class="text-center">
+                    <p>Zaten hesabınız var mı? <a asp-action="Login">Giriş Yap</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+        document.getElementById('userTypeSelect').addEventListener('change', function () {
+            var ogrenciNoDiv = document.getElementById('ogrenciNoDiv');
+            if (this.value == '1') { // Öğrenci seçildi
+                ogrenciNoDiv.style.display = 'block';
+            } else {
+                ogrenciNoDiv.style.display = 'none';
+            }
+        });
+    </script>
+}

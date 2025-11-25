@@ -1,0 +1,84 @@
+@{
+    ViewData["Title"] = "Yeni Öğrenci Ekle";
+    var bolumler = ViewBag.Bolumler as List<YoklamaTakipSistemi.Core.Entities.Bolum>;
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Yeni Öğrenci Ekle</h2>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="card">
+        <div class="card-header">
+            <h5 class="card-title mb-0">Öğrenci Bilgileri</h5>
+        </div>
+        <div class="card-body">
+            <form asp-action="OgrenciEkle" method="post">
+                @Html.AntiForgeryToken()
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="fullName" class="form-label">Ad Soyad <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="fullName" name="fullName" required placeholder="Ad Soyad" />
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="email" class="form-label">E-posta <span class="text-danger">*</span></label>
+                        <input type="email" class="form-control" id="email" name="email" required placeholder="ogrenci@selcuk.edu.tr" />
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="password" class="form-label">Şifre <span class="text-danger">*</span></label>
+                        <input type="password" class="form-control" id="password" name="password" required minlength="6" />
+                        <small class="form-text text-muted">En az 6 karakter olmalıdır.</small>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="ogrenciNo" class="form-label">Öğrenci No <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="ogrenciNo" name="ogrenciNo" required placeholder="123456789" />
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="bolumId" class="form-label">Bölüm <span class="text-danger">*</span></label>
+                    <select id="bolumId" name="bolumId" class="form-select" required>
+                        <option value="">Bölüm Seçiniz</option>
+                        @if (bolumler != null)
+                        {
+                            @foreach (var bolum in bolumler)
+                            {
+                                <option value="@bolum.Id">@bolum.BolumAdi</option>
+                            }
+                        }
+                    </select>
+                </div>
+
+                <div class="alert alert-secondary">
+                    Seçilen bölümün tüm dersleri öğrencinin üzerine otomatik olarak tanımlanacaktır.
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <a asp-action="Index" class="btn btn-secondary">İptal</a>
+                    <button type="submit" class="btn btn-primary">Öğrenci Ekle</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+

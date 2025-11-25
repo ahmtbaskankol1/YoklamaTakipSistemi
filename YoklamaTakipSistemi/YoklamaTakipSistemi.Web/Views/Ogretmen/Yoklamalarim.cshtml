@@ -1,0 +1,102 @@
+@model List<YoklamaTakipSistemi.Core.Entities.Yoklama>
+@{
+    ViewData["Title"] = "Yoklamalarım";
+    var ogretmen = ViewBag.Ogretmen as YoklamaTakipSistemi.Core.Entities.ApplicationUser;
+    var dersler = ViewBag.Dersler as List<YoklamaTakipSistemi.Core.Entities.Ders>;
+    var secilenDersId = ViewBag.SecilenDersId as int?;
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Yoklamalarım</h2>
+    
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="card-title mb-0">Filtrele</h5>
+        </div>
+        <div class="card-body">
+            <form method="get" asp-action="Yoklamalarim">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="dersId" class="form-label">Ders</label>
+                        <select id="dersId" name="dersId" class="form-select">
+                            <option value="">Tüm Dersler</option>
+                            @if (dersler != null)
+                            {
+                                @foreach (var ders in dersler)
+                                {
+                                    <option value="@ders.Id" selected="@(secilenDersId.HasValue && secilenDersId.Value == ders.Id)">@ders.DersAdi</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-6 mb-3 d-flex align-items-end">
+                        <button type="submit" class="btn btn-primary me-2">Filtrele</button>
+                        <a asp-action="Yoklamalarim" class="btn btn-secondary">Temizle</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="card-title mb-0">Yoklamalar (@(Model?.Count ?? 0))</h5>
+            <a asp-action="YoklamaOlustur" class="btn btn-success btn-sm">Yeni Yoklama Oluştur</a>
+        </div>
+        <div class="card-body">
+            @if (Model != null && Model.Any())
+            {
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Ders</th>
+                            <th>Bölüm</th>
+                            <th>Tarih</th>
+                            <th>Saat</th>
+                            <th>Durum</th>
+                            <th>Açıklama</th>
+                            <th>İşlemler</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var yoklama in Model)
+                        {
+                            <tr>
+                                <td>@yoklama.Ders?.DersAdi</td>
+                                <td>@yoklama.Ders?.Bolum?.BolumAdi</td>
+                                <td>@yoklama.YoklamaTarihi.ToString("dd.MM.yyyy")</td>
+                                <td>@yoklama.BaslangicSaati.ToString("HH:mm") - @yoklama.BitisSaati.ToString("HH:mm")</td>
+                                <td>
+                                    <span class="badge @(yoklama.AktifMi ? "bg-success" : "bg-secondary")">
+                                        @(yoklama.AktifMi ? "Aktif" : "Kapalı")
+                                    </span>
+                                </td>
+                                <td>@(yoklama.Aciklama ?? "-")</td>
+                                <td>
+                                    <a asp-action="YoklamaDetaylari" asp-route-id="@yoklama.Id" class="btn btn-sm btn-info">Detaylar</a>
+                                    @if (yoklama.AktifMi)
+                                    {
+                                        <form asp-action="YoklamaKapat" method="post" class="d-inline">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="id" value="@yoklama.Id" />
+                                            <button type="submit" class="btn btn-sm btn-warning" onclick="return confirm('Bu yoklamayı kapatmak istediğinizden emin misiniz?')">Kapat</button>
+                                        </form>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else
+            {
+                <p class="text-muted">Henüz yoklama oluşturmadınız.</p>
+            }
+        </div>
+    </div>
+    
+    <div class="mt-3">
+        <a asp-action="Index" class="btn btn-secondary">Geri Dön</a>
+    </div>
+</div>
+

@@ -1,0 +1,118 @@
+@using YoklamaTakipSistemi.Web.ViewModels
+@model List<DersIstatistikViewModel>
+@{
+    ViewData["Title"] = "İstatistiklerim";
+    var ogrenci = ViewBag.Ogrenci as YoklamaTakipSistemi.Core.Entities.ApplicationUser;
+    var toplamYoklama = ViewBag.ToplamYoklama as int? ?? 0;
+    var varSayisi = ViewBag.VarSayisi as int? ?? 0;
+    var yokSayisi = ViewBag.YokSayisi as int? ?? 0;
+    var devamOrani = ViewBag.DevamOrani as double? ?? 0;
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Yoklama İstatistiklerim</h2>
+    
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="card-title mb-0">Öğrenci Bilgileri</h5>
+        </div>
+        <div class="card-body">
+            <p><strong>Öğrenci No:</strong> @ogrenci?.OgrenciNo</p>
+            <p><strong>Ad Soyad:</strong> @ogrenci?.FullName</p>
+        </div>
+    </div>
+    
+    <!-- Genel İstatistikler -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="card-title mb-0">Genel İstatistikler</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-3 mb-3">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h6 class="card-title">Toplam Yoklama</h6>
+                            <h3 class="text-primary">@toplamYoklama</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h6 class="card-title">Devam Oranı</h6>
+                            <h3 class="text-success">%@devamOrani</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h6 class="card-title">Var</h6>
+                            <h3 class="text-success">@varSayisi</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h6 class="card-title">Yok</h6>
+                            <h3 class="text-danger">@yokSayisi</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+    
+    <!-- Ders Bazında İstatistikler -->
+    <div class="card">
+        <div class="card-header">
+            <h5 class="card-title mb-0">Ders Bazında İstatistikler</h5>
+        </div>
+        <div class="card-body">
+            @if (Model != null && Model.Any())
+            {
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Ders Kodu</th>
+                            <th>Ders Adı</th>
+                            <th>Toplam Yoklama</th>
+                            <th>Var</th>
+                            <th>Yok</th>
+                            <th>Devam Oranı</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var istatistik in Model)
+                        {
+                            <tr>
+                                <td>@istatistik.Ders.DersKodu</td>
+                                <td>@istatistik.Ders.DersAdi</td>
+                                <td>@istatistik.Toplam</td>
+                                <td class="text-success">@istatistik.Var</td>
+                                <td class="text-danger">@istatistik.Yok</td>
+                                <td>
+                                    <span class="badge @(istatistik.DevamOrani >= 80 ? "bg-success" : istatistik.DevamOrani >= 60 ? "bg-warning" : "bg-danger")">
+                                        %@istatistik.DevamOrani
+                                    </span>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else
+            {
+                <p class="text-muted">Ders istatistiği bulunmamaktadır.</p>
+            }
+        </div>
+    </div>
+    
+    <div class="mt-3">
+        <a asp-action="Index" class="btn btn-secondary">Geri Dön</a>
+    </div>
+</div>
+

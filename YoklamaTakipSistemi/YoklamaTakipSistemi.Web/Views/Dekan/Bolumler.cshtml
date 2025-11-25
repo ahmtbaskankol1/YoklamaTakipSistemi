@@ -1,0 +1,65 @@
+@model List<YoklamaTakipSistemi.Core.Entities.Bolum>
+@{
+    ViewData["Title"] = "Bölümler";
+    var fakulte = ViewBag.Fakulte as YoklamaTakipSistemi.Core.Entities.Fakulte;
+    var dekan = ViewBag.Dekan as YoklamaTakipSistemi.Core.Entities.ApplicationUser;
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Fakülte Bölümleri</h2>
+    
+    <div class="card mb-3">
+        <div class="card-header">
+            <h5 class="card-title mb-0">Fakülte Bilgileri</h5>
+        </div>
+        <div class="card-body">
+            <p><strong>Fakülte:</strong> @fakulte?.FakulteAdi</p>
+            <p><strong>Toplam Bölüm:</strong> @(Model?.Count ?? 0)</p>
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-header">
+            <h5 class="card-title mb-0">Bölüm Listesi</h5>
+        </div>
+        <div class="card-body">
+            @if (Model != null && Model.Any())
+            {
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Bölüm Kodu</th>
+                            <th>Bölüm Adı</th>
+                            <th>Bölüm Başkanı</th>
+                            <th>Ders Sayısı</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var bolum in Model)
+                        {
+                            var dersSayisi = bolum.Dersler?.Count ?? 0;
+                            <tr>
+                                <td>@bolum.BolumKodu</td>
+                                <td>@bolum.BolumAdi</td>
+                                <td>@bolum.BolumBaskani?.FullName</td>
+                                <td>@dersSayisi</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else
+            {
+                <p class="text-muted">Fakültenizde bölüm bulunmamaktadır.</p>
+            }
+        </div>
+    </div>
+    
+    <div class="mt-3">
+        <a asp-action="Index" class="btn btn-secondary">Geri Dön</a>
+    </div>
+</div>
+
+
+
+

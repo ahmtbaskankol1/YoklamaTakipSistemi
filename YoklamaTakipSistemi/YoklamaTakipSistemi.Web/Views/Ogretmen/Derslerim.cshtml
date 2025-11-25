@@ -1,0 +1,71 @@
+@model List<YoklamaTakipSistemi.Core.Entities.Ders>
+@{
+    ViewData["Title"] = "Derslerim";
+    var ogretmen = ViewBag.Ogretmen as YoklamaTakipSistemi.Core.Entities.ApplicationUser;
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Derslerim</h2>
+    
+    <div class="card mb-3">
+        <div class="card-header">
+            <h5 class="card-title mb-0">Öğretmen Bilgileri</h5>
+        </div>
+        <div class="card-body">
+            <p><strong>Ad Soyad:</strong> @ogretmen?.FullName</p>
+            <p><strong>E-posta:</strong> @ogretmen?.Email</p>
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-header">
+            <h5 class="card-title mb-0">Verdiğim Dersler (@(Model?.Count ?? 0))</h5>
+        </div>
+        <div class="card-body">
+            @if (Model != null && Model.Any())
+            {
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Ders Kodu</th>
+                            <th>Ders Adı</th>
+                            <th>Bölüm</th>
+                            <th>Kredi</th>
+                            <th>Dönem</th>
+                            <th>Akademik Yıl</th>
+                            <th>Öğrenci Sayısı</th>
+                            <th>İşlemler</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var ders in Model)
+                        {
+                            var ogrenciSayisi = ders.DersKayitlari?.Count ?? 0;
+                            <tr>
+                                <td>@ders.DersKodu</td>
+                                <td>@ders.DersAdi</td>
+                                <td>@ders.Bolum?.BolumAdi</td>
+                                <td>@ders.Kredi</td>
+                                <td>@ders.Donem</td>
+                                <td>@ders.AkademikYil</td>
+                                <td>@ogrenciSayisi</td>
+                                <td>
+                                    <a asp-action="Yoklamalarim" asp-route-dersId="@ders.Id" class="btn btn-sm btn-info">Yoklamaları Gör</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else
+            {
+                <p class="text-muted">Henüz size atanmış bir ders bulunmamaktadır.</p>
+            }
+        </div>
+    </div>
+    
+    <div class="mt-3">
+        <a asp-action="Index" class="btn btn-secondary">Geri Dön</a>
+    </div>
+</div>
+

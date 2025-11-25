@@ -1,0 +1,79 @@
+@{
+    ViewData["Title"] = "Yoklama Oluştur";
+    var ogretmen = ViewBag.Ogretmen as YoklamaTakipSistemi.Core.Entities.ApplicationUser;
+    var dersler = ViewBag.Dersler as List<YoklamaTakipSistemi.Core.Entities.Ders>;
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Yoklama Oluştur</h2>
+    
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    
+    <div class="card">
+        <div class="card-header">
+            <h5 class="card-title mb-0">Yeni Yoklama Bilgileri</h5>
+        </div>
+        <div class="card-body">
+            <form asp-action="YoklamaOlustur" method="post">
+                @Html.AntiForgeryToken()
+                
+                <div class="mb-3">
+                    <label for="dersId" class="form-label">Ders <span class="text-danger">*</span></label>
+                    <select id="dersId" name="dersId" class="form-select" required>
+                        <option value="">Ders Seçiniz</option>
+                        @if (dersler != null)
+                        {
+                            @foreach (var ders in dersler)
+                            {
+                                <option value="@ders.Id">@ders.DersKodu - @ders.DersAdi (@ders.Bolum?.BolumAdi)</option>
+                            }
+                        }
+                    </select>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="yoklamaTarihi" class="form-label">Yoklama Tarihi <span class="text-danger">*</span></label>
+                    <input type="date" id="yoklamaTarihi" name="yoklamaTarihi" class="form-control" required value="@DateTime.Today.ToString("yyyy-MM-dd")" />
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="baslangicSaati" class="form-label">Başlangıç Saati <span class="text-danger">*</span></label>
+                        <input type="time" id="baslangicSaati" name="baslangicSaati" class="form-control" required />
+                    </div>
+                    
+                    <div class="col-md-6 mb-3">
+                        <label for="bitisSaati" class="form-label">Bitiş Saati <span class="text-danger">*</span></label>
+                        <input type="time" id="bitisSaati" name="bitisSaati" class="form-control" required />
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="aciklama" class="form-label">Açıklama</label>
+                    <textarea id="aciklama" name="aciklama" class="form-control" rows="3" placeholder="Yoklama hakkında notlar..."></textarea>
+                </div>
+                
+                <div class="d-flex justify-content-between">
+                    <a asp-action="Index" class="btn btn-secondary">İptal</a>
+                    <button type="submit" class="btn btn-primary">Yoklama Oluştur</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+

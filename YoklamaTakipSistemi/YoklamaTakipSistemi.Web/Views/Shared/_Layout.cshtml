@@ -1,0 +1,97 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<ApplicationUser> SignInManager
+
+@{
+    var userDisplayName = User?.Identity?.Name ?? "Misafir";
+    var initials = string.Join("", userDisplayName
+        .Split(' ', StringSplitOptions.RemoveEmptyEntries)
+        .Select(p => char.ToUpperInvariant(p[0])))
+        .PadRight(2, '•')
+        .Substring(0, 2);
+    var controllerName = ViewContext.RouteData.Values["controller"]?.ToString() ?? string.Empty;
+    var actionName = ViewContext.RouteData.Values["action"]?.ToString() ?? string.Empty;
+    var isLoginPage = controllerName.Equals("Account", StringComparison.OrdinalIgnoreCase)
+        && actionName.Equals("Login", StringComparison.OrdinalIgnoreCase);
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Yoklama Takip Sistemi</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" integrity="sha256-GZpGN7IwI2ASfzGEylh4G6dkprdFM5lTyBC0bY4Z1Z0=" crossorigin="anonymous">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/YoklamaTakipSistemi.Web.styles.css" asp-append-version="true" />
+</head>
+<body class="app-body @(isLoginPage ? "login-body" : string.Empty)">
+    @if (isLoginPage)
+    {
+        <div class="login-shell">
+            <div class="login-brand">
+                <span>Yoklama Takip Sistemi</span>
+            </div>
+            <main class="login-content">
+                @RenderBody()
+            </main>
+            <footer class="login-footer text-muted">
+                <div>&copy; @DateTime.Now.Year Yoklama Takip Sistemi</div>
+            </footer>
+        </div>
+    }
+    else
+    {
+    <div class="app-shell d-flex">
+        <aside class="app-sidebar d-none d-md-flex flex-column">
+            <div class="brand">
+                <span class="brand-title">Yoklama Takip Sistemi</span>
+            </div>
+            <nav class="sidebar-nav flex-grow-1">
+            </nav>
+            <div class="sidebar-footer text-white-50 small">
+                &copy; @DateTime.Now.Year Yoklama Takip Sistemi
+            </div>
+        </aside>
+
+        <div class="app-main flex-grow-1 d-flex flex-column">
+            <header class="app-header">
+                <div class="header-brand">
+                    <h1 class="header-app-title">Yoklama Takip Sistemi</h1>
+                </div>
+                <div class="header-actions">
+                    @if (SignInManager.IsSignedIn(User))
+                    {
+                        <div class="user-chip">
+                            <div class="avatar">@initials</div>
+                            <div>
+                                <div class="user-name">@userDisplayName</div>
+                                <div class="user-role">@User.Claims.FirstOrDefault(c => c.Type.Contains("role", StringComparison.OrdinalIgnoreCase))?.Value</div>
+                            </div>
+                            <form asp-area="" asp-controller="Account" asp-action="Logout" method="post" class="ms-3">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-primary btn-sm">Çıkış Yap</button>
+                            </form>
+                        </div>
+                    }
+                </div>
+            </header>
+
+            <main role="main" class="app-content flex-grow-1">
+                @RenderBody()
+            </main>
+
+            <footer class="app-footer text-muted">
+                <div>&copy; @DateTime.Now.Year Yoklama Takip Sistemi</div>
+                <div>Selçuk Üniversitesi · Mühendislik Fakültesi</div>
+            </footer>
+        </div>
+    </div>
+    }
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

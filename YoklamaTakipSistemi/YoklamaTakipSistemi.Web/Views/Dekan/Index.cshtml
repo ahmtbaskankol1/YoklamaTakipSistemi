@@ -1,0 +1,185 @@
+@{
+    ViewData["Title"] = "Dekan Paneli";
+    var dekan = ViewBag.Dekan as YoklamaTakipSistemi.Core.Entities.ApplicationUser;
+    var fakulte = ViewBag.Fakulte as YoklamaTakipSistemi.Core.Entities.Fakulte;
+    var bolumSayisi = ViewBag.BolumSayisi as int? ?? 0;
+    var ogrenciSayisi = ViewBag.OgrenciSayisi as int? ?? 0;
+    var ogretmenSayisi = ViewBag.OgretmenSayisi as int? ?? 0;
+    var dersSayisi = ViewBag.DersSayisi as int? ?? 0;
+    var yoklamaSayisi = ViewBag.YoklamaSayisi as int? ?? 0;
+    var toplamYoklamaDetay = ViewBag.ToplamYoklamaDetay as int? ?? 0;
+    var varSayisi = ViewBag.VarSayisi as int? ?? 0;
+    var yokSayisi = ViewBag.YokSayisi as int? ?? 0;
+    var devamOrani = ViewBag.DevamOrani as double? ?? 0;
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Dekan Paneli</h2>
+    
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="card-title mb-0">Dekan Bilgileri</h5>
+        </div>
+        <div class="card-body">
+            <p><strong>Ad Soyad:</strong> @dekan?.FullName</p>
+            <p><strong>E-posta:</strong> @dekan?.Email</p>
+            <p><strong>Fakülte:</strong> @fakulte?.FakulteAdi</p>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-md-3 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title">Bölüm Sayısı</h5>
+                    <h2 class="text-primary">@bolumSayisi</h2>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title">Öğrenci Sayısı</h5>
+                    <h2 class="text-info">@ogrenciSayisi</h2>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title">Öğretmen Sayısı</h5>
+                    <h2 class="text-warning">@ogretmenSayisi</h2>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title">Ders Sayısı</h5>
+                    <h2 class="text-secondary">@dersSayisi</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mt-3">
+        <div class="col-md-3 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title">Toplam Yoklama</h5>
+                    <h2 class="text-dark">@yoklamaSayisi</h2>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title">Toplam Yoklama Detay</h5>
+                    <h2 class="text-dark">@toplamYoklamaDetay</h2>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title">Var</h5>
+                    <h2 class="text-success">@varSayisi</h2>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title">Yok</h5>
+                    <h2 class="text-danger">@yokSayisi</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="card mt-4">
+        <div class="card-body text-center">
+            <h5 class="card-title">Fakülte Genel Devam Oranı</h5>
+            <h1 class="@(devamOrani >= 70 ? "text-success" : devamOrani >= 50 ? "text-warning" : "text-danger")">
+                %@devamOrani.ToString("F2")
+            </h1>
+            <div class="progress mt-3" style="height: 25px;">
+                <div class="progress-bar @(devamOrani >= 70 ? "bg-success" : devamOrani >= 50 ? "bg-warning" : "bg-danger")" 
+                     role="progressbar" style="width: @devamOrani.ToString("F2", System.Globalization.CultureInfo.InvariantCulture)%" 
+                     aria-valuenow="@devamOrani" aria-valuemin="0" aria-valuemax="100">
+                    @devamOrani.ToString("F2")%
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mt-4">
+        <div class="col-md-3 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Bölümler</h5>
+                    <p class="card-text">Fakültenizdeki bölümleri görüntüleyin.</p>
+                    <a asp-action="Bolumler" class="btn btn-primary">Bölümleri Görüntüle</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Öğrenciler</h5>
+                    <p class="card-text">Fakültenizdeki öğrencileri görüntüleyin.</p>
+                    <a asp-action="Ogrenciler" class="btn btn-info">Öğrencileri Görüntüle</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Öğretmenler</h5>
+                    <p class="card-text">Fakültenizdeki öğretmenleri görüntüleyin.</p>
+                    <a asp-action="Ogretmenler" class="btn btn-warning">Öğretmenleri Görüntüle</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Dersler</h5>
+                    <p class="card-text">Fakültenizdeki dersleri görüntüleyin.</p>
+                    <a asp-action="Dersler" class="btn btn-secondary">Dersleri Görüntüle</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">İstatistikler</h5>
+                    <p class="card-text">Detaylı yoklama istatistiklerini görüntüleyin.</p>
+                    <a asp-action="Istatistikler" class="btn btn-success">İstatistikleri Görüntüle</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+

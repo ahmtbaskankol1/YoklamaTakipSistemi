@@ -1,0 +1,133 @@
+@model List<YoklamaTakipSistemi.Core.Entities.Yoklama>
+@{
+    ViewData["Title"] = "Yoklama Yönetimi";
+    var bolumler = ViewBag.Bolumler as List<YoklamaTakipSistemi.Core.Entities.Bolum>;
+    var dersler = ViewBag.Dersler as List<YoklamaTakipSistemi.Core.Entities.Ders>;
+    var secilenBolumId = ViewBag.SecilenBolumId as int?;
+    var secilenDersId = ViewBag.SecilenDersId as int?;
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Yoklama Yönetimi</h2>
+    
+    <!-- Filtre Formu -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="card-title mb-0">Filtrele</h5>
+        </div>
+        <div class="card-body">
+            <form method="get" asp-action="YoklamaYonetimi">
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label for="bolumId" class="form-label">Bölüm</label>
+                        <select name="bolumId" id="bolumId" class="form-select">
+                            <option value="">Tüm Bölümler</option>
+                            @if (bolumler != null)
+                            {
+                                @foreach (var bolum in bolumler)
+                                {
+                                    <option value="@bolum.Id" selected="@(secilenBolumId == bolum.Id)">@bolum.BolumAdi</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label for="dersId" class="form-label">Ders</label>
+                        <select name="dersId" id="dersId" class="form-select">
+                            <option value="">Tüm Dersler</option>
+                            @if (dersler != null)
+                            {
+                                @foreach (var ders in dersler)
+                                {
+                                    <option value="@ders.Id" selected="@(secilenDersId == ders.Id)" data-bolum-id="@ders.BolumId">
+                                        @ders.DersAdi (@ders.Bolum?.BolumAdi)
+                                    </option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-4 mb-3 d-flex align-items-end">
+                        <button type="submit" class="btn btn-primary me-2">Filtrele</button>
+                        <a asp-action="YoklamaYonetimi" class="btn btn-secondary">Temizle</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-body">
+            <h5 class="card-title">Yoklamalar (@(Model?.Count ?? 0) kayıt)</h5>
+            @if (Model != null && Model.Any())
+            {
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Ders</th>
+                            <th>Bölüm</th>
+                            <th>Yoklama Tarihi</th>
+                            <th>Başlangıç Saati</th>
+                            <th>Bitiş Saati</th>
+                            <th>Oluşturan</th>
+                            <th>İşlemler</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var yoklama in Model)
+                        {
+                            <tr>
+                                <td>@yoklama.Ders?.DersAdi</td>
+                                <td>@yoklama.Ders?.Bolum?.BolumAdi</td>
+                                <td>@yoklama.YoklamaTarihi.ToString("dd.MM.yyyy")</td>
+                                <td>@yoklama.BaslangicSaati.ToString("HH:mm")</td>
+                                <td>@yoklama.BitisSaati.ToString("HH:mm")</td>
+                                <td>@yoklama.OlusturanKullanici?.FullName</td>
+                                <td>
+                                    <a asp-action="YoklamaDetaylari" asp-route-id="@yoklama.Id" class="btn btn-sm btn-primary">Detayları Görüntüle</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else
+            {
+                <p class="text-muted">Kayıtlı yoklama bulunamadı.</p>
+            }
+        </div>
+    </div>
+    
+    <div class="mt-3">
+        <a asp-action="Index" class="btn btn-secondary">Geri Dön</a>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Bölüm seçildiğinde dersleri filtrele
+        document.getElementById('bolumId').addEventListener('change', function() {
+            var bolumId = this.value;
+            var dersSelect = document.getElementById('dersId');
+            var options = dersSelect.getElementsByTagName('option');
+            
+            // İlk seçeneği (Tüm Dersler) göster
+            options[0].style.display = '';
+            
+            for (var i = 1; i < options.length; i++) {
+                var option = options[i];
+                var optionBolumId = option.getAttribute('data-bolum-id');
+                
+                if (bolumId === '' || optionBolumId === bolumId) {
+                    option.style.display = '';
+                } else {
+                    option.style.display = 'none';
+                    // Eğer seçili ders farklı bölümdeyse, seçimi temizle
+                    if (option.selected && optionBolumId !== bolumId) {
+                        options[0].selected = true;
+                    }
+                }
+            }
+        });
+    </script>
+}
+

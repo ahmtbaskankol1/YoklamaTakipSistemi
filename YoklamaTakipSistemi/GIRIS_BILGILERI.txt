@@ -1,0 +1,73 @@
+==========================================
+YOKLAMA TAKİP SİSTEMİ - GİRİŞ BİLGİLERİ
+==========================================
+
+ADMIN KULLANICISI:
+-------------------
+Email: admin@selcuk.edu.tr
+Şifre: Admin123!
+
+
+ÖĞRETMENLER:
+------------
+Bilgisayar Mühendisliği:
+- Email: blm.ogretmen1@selcuk.edu.tr
+  Şifre: Ogretmen123!
+- Email: blm.ogretmen2@selcuk.edu.tr
+  Şifre: Ogretmen123!
+
+Elektrik-Elektronik Mühendisliği:
+- Email: eem.ogretmen1@selcuk.edu.tr
+  Şifre: Ogretmen123!
+- Email: eem.ogretmen2@selcuk.edu.tr
+  Şifre: Ogretmen123!
+
+Makine Mühendisliği:
+- Email: mak.ogretmen1@selcuk.edu.tr
+  Şifre: Ogretmen123!
+- Email: mak.ogretmen2@selcuk.edu.tr
+  Şifre: Ogretmen123!
+
+
+ÖĞRENCİLER:
+-----------
+Bilgisayar Mühendisliği (5 öğrenci):
+- blm.ogrenci1@selcuk.edu.tr - Şifre: Ogrenci123!
+- blm.ogrenci2@selcuk.edu.tr - Şifre: Ogrenci123!
+- blm.ogrenci3@selcuk.edu.tr - Şifre: Ogrenci123!
+- blm.ogrenci4@selcuk.edu.tr - Şifre: Ogrenci123!
+- blm.ogrenci5@selcuk.edu.tr - Şifre: Ogrenci123!
+
+Elektrik-Elektronik Mühendisliği (5 öğrenci):
+- eem.ogrenci1@selcuk.edu.tr - Şifre: Ogrenci123!
+- eem.ogrenci2@selcuk.edu.tr - Şifre: Ogrenci123!
+- eem.ogrenci3@selcuk.edu.tr - Şifre: Ogrenci123!
+- eem.ogrenci4@selcuk.edu.tr - Şifre: Ogrenci123!
+- eem.ogrenci5@selcuk.edu.tr - Şifre: Ogrenci123!
+
+Makine Mühendisliği (5 öğrenci):
+- mak.ogrenci1@selcuk.edu.tr - Şifre: Ogrenci123!
+- mak.ogrenci2@selcuk.edu.tr - Şifre: Ogrenci123!
+- mak.ogrenci3@selcuk.edu.tr - Şifre: Ogrenci123!
+- mak.ogrenci4@selcuk.edu.tr - Şifre: Ogrenci123!
+- mak.ogrenci5@selcuk.edu.tr - Şifre: Ogrenci123!
+
+
+BÖLÜM BAŞKANLARI:
+-----------------
+- blmbaskan@selcuk.edu.tr - Şifre: Baskan123!
+- eembaskan@selcuk.edu.tr - Şifre: Baskan123!
+- makbaskan@selcuk.edu.tr - Şifre: Baskan123!
+
+
+DEKAN:
+------
+- dekan@selcuk.edu.tr - Şifre: Dekan123!
+
+
+NOT: Veritabanı silindiği için uygulamayı çalıştırdığınızda 
+tüm bu kullanıcılar otomatik olarak oluşturulacaktır.
+
+
+
+

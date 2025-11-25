@@ -1,0 +1,129 @@
+@model List<YoklamaTakipSistemi.Core.Entities.YoklamaDetay>
+@{
+    ViewData["Title"] = "Yoklama Detayları";
+    var yoklama = ViewBag.Yoklama as YoklamaTakipSistemi.Core.Entities.Yoklama;
+    var durumlar = ViewBag.YoklamaDurumlari as List<YoklamaTakipSistemi.Core.Enums.YoklamaDurum>;
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Yoklama Detayları</h2>
+    
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5>Yoklama Bilgileri</h5>
+        </div>
+        <div class="card-body">
+            <p><strong>Ders:</strong> @yoklama?.Ders?.DersAdi</p>
+            <p><strong>Bölüm:</strong> @yoklama?.Ders?.Bolum?.BolumAdi</p>
+            <p><strong>Yoklama Tarihi:</strong> @yoklama?.YoklamaTarihi.ToString("dd.MM.yyyy")</p>
+            <p><strong>Saat:</strong> @yoklama?.BaslangicSaati.ToString("HH:mm") - @yoklama?.BitisSaati.ToString("HH:mm")</p>
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-header">
+            <h5>Öğrenci Yoklama Durumları</h5>
+        </div>
+        <div class="card-body">
+            @if (Model != null && Model.Any())
+            {
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Öğrenci No</th>
+                            <th>Ad Soyad</th>
+                            <th>Durum</th>
+                            <th>Not</th>
+                            <th>İşaretlenme Tarihi</th>
+                            <th>İşlemler</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var detay in Model)
+                        {
+                            <tr>
+                                <td>@detay.Ogrenci?.OgrenciNo</td>
+                                <td>@detay.Ogrenci?.FullName</td>
+                                <td>
+                                    <span class="badge @(detay.Durum == YoklamaTakipSistemi.Core.Enums.YoklamaDurum.Var ? "bg-success" : "bg-danger")">
+                                        @detay.Durum
+                                    </span>
+                                </td>
+                                <td>@detay.Not</td>
+                                <td>@(detay.IsaretlenmeTarihi?.ToString("dd.MM.yyyy HH:mm") ?? "-")</td>
+                                <td>
+                                    <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#editModal@(detay.Id)">
+                                        Düzenle
+                                    </button>
+                                </td>
+                            </tr>
+                            
+                            <!-- Edit Modal -->
+                            <div class="modal fade" id="editModal@(detay.Id)" tabindex="-1">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <form asp-action="YoklamaDetayGuncelle" method="post">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="yoklamaDetayId" value="@detay.Id" />
+                                            <div class="modal-header">
+                                                <h5 class="modal-title">Yoklama Durumu Düzenle - @detay.Ogrenci?.FullName</h5>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                            </div>
+                                            <div class="modal-body">
+                                                <div class="mb-3">
+                                                    <label class="form-label">Durum</label>
+                                                    <select name="durum" class="form-select" required>
+                                                        @if (durumlar != null)
+                                                        {
+                                                            @foreach (var durum in durumlar)
+                                                            {
+                                                                <option value="@durum" selected="@(detay.Durum == durum)">@durum</option>
+                                                            }
+                                                        }
+                                                    </select>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label class="form-label">Not</label>
+                                                    <textarea name="not" class="form-control" rows="3">@detay.Not</textarea>
+                                                </div>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">İptal</button>
+                                                <button type="submit" class="btn btn-primary">Kaydet</button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </tbody>
+                </table>
+            }
+            else
+            {
+                <p class="text-muted">Yoklama detayı bulunamadı.</p>
+            }
+        </div>
+    </div>
+    
+    <div class="mt-3">
+        <a asp-action="YoklamaYonetimi" class="btn btn-secondary">Geri Dön</a>
+    </div>
+</div>
+

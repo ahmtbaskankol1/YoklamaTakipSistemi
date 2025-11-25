@@ -1,0 +1,111 @@
+@{
+    ViewData["Title"] = "Yeni Ders Ekle";
+    var bolumler = ViewBag.Bolumler as List<YoklamaTakipSistemi.Core.Entities.Bolum>;
+    var ogretmenler = ViewBag.Ogretmenler as List<YoklamaTakipSistemi.Core.Entities.ApplicationUser>;
+    var donemler = ViewBag.Donemler as List<YoklamaTakipSistemi.Core.Enums.Donem>;
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Yeni Ders Ekle</h2>
+    
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    
+    <div class="card">
+        <div class="card-header">
+            <h5 class="card-title mb-0">Ders Bilgileri</h5>
+        </div>
+        <div class="card-body">
+            <form asp-action="DersEkle" method="post">
+                @Html.AntiForgeryToken()
+                
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="dersKodu" class="form-label">Ders Kodu <span class="text-danger">*</span></label>
+                        <input type="text" id="dersKodu" name="dersKodu" class="form-control" required placeholder="BLM301" />
+                        <small class="form-text text-muted">Benzersiz ders kodu (örn: BLM301)</small>
+                    </div>
+                    
+                    <div class="col-md-6 mb-3">
+                        <label for="dersAdi" class="form-label">Ders Adı <span class="text-danger">*</span></label>
+                        <input type="text" id="dersAdi" name="dersAdi" class="form-control" required placeholder="Ders Adı" />
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="bolumId" class="form-label">Bölüm <span class="text-danger">*</span></label>
+                        <select id="bolumId" name="bolumId" class="form-select" required>
+                            <option value="">Bölüm Seçiniz</option>
+                            @if (bolumler != null)
+                            {
+                                @foreach (var bolum in bolumler)
+                                {
+                                    <option value="@bolum.Id">@bolum.BolumAdi</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    
+                    <div class="col-md-6 mb-3">
+                        <label for="ogretmenId" class="form-label">Öğretmen</label>
+                        <select id="ogretmenId" name="ogretmenId" class="form-select">
+                            <option value="0">Öğretmen Seçiniz (Opsiyonel)</option>
+                            @if (ogretmenler != null)
+                            {
+                                @foreach (var ogretmen in ogretmenler)
+                                {
+                                    <option value="@ogretmen.Id">@ogretmen.FullName</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label for="kredi" class="form-label">Kredi <span class="text-danger">*</span></label>
+                        <input type="number" id="kredi" name="kredi" class="form-control" required min="1" max="10" value="3" />
+                    </div>
+                    
+                    <div class="col-md-4 mb-3">
+                        <label for="donem" class="form-label">Dönem <span class="text-danger">*</span></label>
+                        <select id="donem" name="donem" class="form-select" required>
+                            @if (donemler != null)
+                            {
+                                @foreach (var donem in donemler)
+                                {
+                                    <option value="@donem">@donem</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    
+                    <div class="col-md-4 mb-3">
+                        <label for="akademikYil" class="form-label">Akademik Yıl <span class="text-danger">*</span></label>
+                        <input type="text" id="akademikYil" name="akademikYil" class="form-control" required placeholder="2024-2025" value="@DateTime.Now.Year-@(DateTime.Now.Year + 1)" />
+                    </div>
+                </div>
+                
+                <div class="d-flex justify-content-between">
+                    <a asp-action="Index" class="btn btn-secondary">İptal</a>
+                    <button type="submit" class="btn btn-primary">Ders Ekle</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+

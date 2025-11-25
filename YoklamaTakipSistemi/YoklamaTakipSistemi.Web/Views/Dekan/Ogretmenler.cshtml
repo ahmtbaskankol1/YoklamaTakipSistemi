@@ -1,0 +1,94 @@
+@model List<YoklamaTakipSistemi.Core.Entities.ApplicationUser>
+@{
+    ViewData["Title"] = "Öğretmenler";
+    var fakulte = ViewBag.Fakulte as YoklamaTakipSistemi.Core.Entities.Fakulte;
+    var dekan = ViewBag.Dekan as YoklamaTakipSistemi.Core.Entities.ApplicationUser;
+    var bolumler = ViewBag.Bolumler as List<YoklamaTakipSistemi.Core.Entities.Bolum>;
+    var secilenBolumId = ViewBag.SecilenBolumId as int?;
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Fakülte Öğretmenleri</h2>
+    
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="card-title mb-0">Filtrele</h5>
+        </div>
+        <div class="card-body">
+            <form method="get" asp-action="Ogretmenler">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="bolumId" class="form-label">Bölüm</label>
+                        <select id="bolumId" name="bolumId" class="form-select">
+                            <option value="">Tüm Bölümler</option>
+                            @if (bolumler != null)
+                            {
+                                @foreach (var bolum in bolumler)
+                                {
+                                    <option value="@bolum.Id" selected="@(secilenBolumId.HasValue && secilenBolumId.Value == bolum.Id)">@bolum.BolumAdi</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-6 mb-3 d-flex align-items-end">
+                        <button type="submit" class="btn btn-primary me-2">Filtrele</button>
+                        <a asp-action="Ogretmenler" class="btn btn-secondary">Temizle</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <div class="card mb-3">
+        <div class="card-header">
+            <h5 class="card-title mb-0">Fakülte Bilgileri</h5>
+        </div>
+        <div class="card-body">
+            <p><strong>Fakülte:</strong> @fakulte?.FakulteAdi</p>
+            <p><strong>Toplam Öğretmen:</strong> @(Model?.Count ?? 0)</p>
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-header">
+            <h5 class="card-title mb-0">Öğretmen Listesi</h5>
+        </div>
+        <div class="card-body">
+            @if (Model != null && Model.Any())
+            {
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Ad Soyad</th>
+                            <th>E-posta</th>
+                            <th>Verdiği Ders Sayısı</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var ogretmen in Model)
+                        {
+                            var dersSayisi = ogretmen.VerdikleriDersler?.Count ?? 0;
+                            <tr>
+                                <td>@ogretmen.FullName</td>
+                                <td>@ogretmen.Email</td>
+                                <td>@dersSayisi</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else
+            {
+                <p class="text-muted">Fakültenizde öğretmen bulunmamaktadır.</p>
+            }
+        </div>
+    </div>
+    
+    <div class="mt-3">
+        <a asp-action="Index" class="btn btn-secondary">Geri Dön</a>
+    </div>
+</div>
+
+
+
+

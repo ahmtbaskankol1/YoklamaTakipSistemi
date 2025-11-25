@@ -1,0 +1,143 @@
+@{
+    ViewData["Title"] = "İstatistikler";
+    var fakulte = ViewBag.Fakulte as YoklamaTakipSistemi.Core.Entities.Fakulte;
+    var dekan = ViewBag.Dekan as YoklamaTakipSistemi.Core.Entities.ApplicationUser;
+    var toplamYoklamaDetay = ViewBag.ToplamYoklamaDetay as int? ?? 0;
+    var varSayisi = ViewBag.VarSayisi as int? ?? 0;
+    var yokSayisi = ViewBag.YokSayisi as int? ?? 0;
+    var devamOrani = ViewBag.DevamOrani as double? ?? 0;
+    var dersIstatistikleri = ViewBag.DersIstatistikleri as List<YoklamaTakipSistemi.Web.ViewModels.DersIstatistikViewModel>;
+    var bolumler = ViewBag.Bolumler as List<YoklamaTakipSistemi.Core.Entities.Bolum>;
+    var secilenBolumId = ViewBag.SecilenBolumId as int?;
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Yoklama İstatistikleri</h2>
+    
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="card-title mb-0">Filtrele</h5>
+        </div>
+        <div class="card-body">
+            <form method="get" asp-action="Istatistikler">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="bolumId" class="form-label">Bölüm</label>
+                        <select id="bolumId" name="bolumId" class="form-select">
+                            <option value="">Tüm Bölümler</option>
+                            @if (bolumler != null)
+                            {
+                                @foreach (var bolum in bolumler)
+                                {
+                                    <option value="@bolum.Id" selected="@(secilenBolumId.HasValue && secilenBolumId.Value == bolum.Id)">@bolum.BolumAdi</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-6 mb-3 d-flex align-items-end">
+                        <button type="submit" class="btn btn-primary me-2">Filtrele</button>
+                        <a asp-action="Istatistikler" class="btn btn-secondary">Temizle</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="card-title mb-0">Fakülte Bilgileri</h5>
+        </div>
+        <div class="card-body">
+            <p><strong>Fakülte:</strong> @fakulte?.FakulteAdi</p>
+        </div>
+    </div>
+    
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="card-title mb-0">Genel İstatistikler</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-3 text-center mb-3">
+                    <h5>Toplam Yoklama</h5>
+                    <h2 class="text-dark">@toplamYoklamaDetay</h2>
+                </div>
+                <div class="col-md-3 text-center mb-3">
+                    <h5>Var</h5>
+                    <h2 class="text-success">@varSayisi</h2>
+                </div>
+                <div class="col-md-3 text-center mb-3">
+                    <h5>Yok</h5>
+                    <h2 class="text-danger">@yokSayisi</h2>
+                </div>
+                <div class="col-md-3 text-center mb-3">
+                    <h5>Devam Oranı</h5>
+                    <h2 class="@(devamOrani >= 70 ? "text-success" : devamOrani >= 50 ? "text-warning" : "text-danger")">
+                        %@devamOrani.ToString("F2")
+                    </h2>
+                </div>
+            </div>
+            <div class="progress mt-3" style="height: 30px;">
+                <div class="progress-bar @(devamOrani >= 70 ? "bg-success" : devamOrani >= 50 ? "bg-warning" : "bg-danger")" 
+                     role="progressbar" style="width: @devamOrani.ToString("F2", System.Globalization.CultureInfo.InvariantCulture)%" 
+                     aria-valuenow="@devamOrani" aria-valuemin="0" aria-valuemax="100">
+                    @devamOrani.ToString("F2")%
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-header">
+            <h5 class="card-title mb-0">Ders Bazında İstatistikler</h5>
+        </div>
+        <div class="card-body">
+            @if (dersIstatistikleri != null && dersIstatistikleri.Any())
+            {
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Ders Kodu</th>
+                            <th>Ders Adı</th>
+                            <th>Bölüm</th>
+                            <th>Toplam</th>
+                            <th>Var</th>
+                            <th>Yok</th>
+                            <th>Devam Oranı</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var istatistik in dersIstatistikleri)
+                        {
+                            <tr>
+                                <td>@istatistik.Ders?.DersKodu</td>
+                                <td>@istatistik.Ders?.DersAdi</td>
+                                <td>@istatistik.Ders?.Bolum?.BolumAdi</td>
+                                <td>@istatistik.Toplam</td>
+                                <td><span class="badge bg-success">@istatistik.Var</span></td>
+                                <td><span class="badge bg-danger">@istatistik.Yok</span></td>
+                                <td>
+                                    <span class="badge @(istatistik.DevamOrani >= 70 ? "bg-success" : istatistik.DevamOrani >= 50 ? "bg-warning" : "bg-danger")">
+                                        %@istatistik.DevamOrani.ToString("F2")
+                                    </span>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else
+            {
+                <p class="text-muted">Henüz istatistik bulunmamaktadır.</p>
+            }
+        </div>
+    </div>
+    
+    <div class="mt-3">
+        <a asp-action="Index" class="btn btn-secondary">Geri Dön</a>
+    </div>
+</div>
+
+
+
+

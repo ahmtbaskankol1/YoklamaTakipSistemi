@@ -1,0 +1,90 @@
+@{
+    ViewData["Title"] = "Admin Paneli";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Admin Paneli</h2>
+    
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Öğrenci Ders Yönetimi</h5>
+                    <p class="card-text">Öğrencilere ders atama ve çıkarma işlemlerini yönetin.</p>
+                    <a asp-action="OgrenciDersYonetimi" class="btn btn-primary">Öğrenci Ders Yönetimi</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Öğretmen Ders Yönetimi</h5>
+                    <p class="card-text">Öğretmenlere ders atama ve çıkarma işlemlerini yönetin.</p>
+                    <a asp-action="OgretmenDersYonetimi" class="btn btn-primary">Öğretmen Ders Yönetimi</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Yoklama Yönetimi</h5>
+                    <p class="card-text">Yoklama kayıtlarını görüntüleyin ve düzenleyin.</p>
+                    <a asp-action="YoklamaYonetimi" class="btn btn-primary">Yoklama Yönetimi</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Yeni Öğretmen Ekle</h5>
+                    <p class="card-text">Sisteme yeni öğretmen ekleyin.</p>
+                    <a asp-action="OgretmenEkle" class="btn btn-success">Öğretmen Ekle</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Yeni Öğrenci Ekle</h5>
+                    <p class="card-text">Sisteme yeni öğrenci ekleyin ve derslere otomatik olarak tanımlayın.</p>
+                    <a asp-action="OgrenciEkle" class="btn btn-success">Öğrenci Ekle</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Yeni Ders Ekle</h5>
+                    <p class="card-text">Sisteme yeni ders ekleyin.</p>
+                    <a asp-action="DersEkle" class="btn btn-warning">Ders Ekle</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Derse Öğrenci Tanımla</h5>
+                    <p class="card-text">Derslere öğrenci atama ve çıkarma işlemlerini yönetin.</p>
+                    <a asp-action="DerseOgrenciTanimla" class="btn btn-info">Derse Öğrenci Tanımla</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Ders Listesi</h5>
+                    <p class="card-text">Tüm dersleri görüntüleyin ve silin.</p>
+                    <a asp-action="DersListesi" class="btn btn-danger">Ders Listesi</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

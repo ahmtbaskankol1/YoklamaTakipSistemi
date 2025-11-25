@@ -1,0 +1,64 @@
+@model List<YoklamaTakipSistemi.Core.Entities.ApplicationUser>
+@{
+    ViewData["Title"] = "Öğrenciler";
+    var bolum = ViewBag.Bolum as YoklamaTakipSistemi.Core.Entities.Bolum;
+    var baskan = ViewBag.Baskan as YoklamaTakipSistemi.Core.Entities.ApplicationUser;
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Bölüm Öğrencileri</h2>
+    
+    <div class="card mb-3">
+        <div class="card-header">
+            <h5 class="card-title mb-0">Bölüm Bilgileri</h5>
+        </div>
+        <div class="card-body">
+            <p><strong>Bölüm:</strong> @bolum?.BolumAdi</p>
+            <p><strong>Bölüm Kodu:</strong> @bolum?.BolumKodu</p>
+            <p><strong>Toplam Öğrenci:</strong> @(Model?.Count ?? 0)</p>
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-header">
+            <h5 class="card-title mb-0">Öğrenci Listesi</h5>
+        </div>
+        <div class="card-body">
+            @if (Model != null && Model.Any())
+            {
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Öğrenci No</th>
+                            <th>Ad Soyad</th>
+                            <th>E-posta</th>
+                            <th>İşlemler</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var ogrenci in Model)
+                        {
+                            <tr>
+                                <td>@ogrenci.OgrenciNo</td>
+                                <td>@ogrenci.FullName</td>
+                                <td>@ogrenci.Email</td>
+                                <td>
+                                    <a asp-action="OgrenciDetay" asp-route-id="@ogrenci.Id" class="btn btn-sm btn-info">Devam Durumu</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else
+            {
+                <p class="text-muted">Bölümünüzde kayıtlı öğrenci bulunmamaktadır.</p>
+            }
+        </div>
+    </div>
+    
+    <div class="mt-3">
+        <a asp-action="Index" class="btn btn-secondary">Geri Dön</a>
+    </div>
+</div>
+
